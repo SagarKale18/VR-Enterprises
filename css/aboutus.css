@@ -1,0 +1,262 @@
+/* ============================
+   VR Enterprises - Global CSS
+   ============================ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-blue: #0f1e46;
+  --accent-green: #1b832b;
+  --text-dark: #222222;
+  --text-light: #555555;
+  --bg-cream: #faf7f2;
+  --white: #ffffff;
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --transition: all 0.3s ease;
+
+  /* Extra utility tokens */
+  --shadow-sm: 0 2px 8px rgba(15,30,70,0.08);
+  --shadow-md: 0 6px 24px rgba(15,30,70,0.12);
+  --shadow-lg: 0 12px 40px rgba(15,30,70,0.18);
+  --border-radius: 10px;
+  --section-padding: 80px 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Shared Section Heading ── */
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+}
+
+.section-underline {
+  width: 50px;
+  height: 3px;
+  background: var(--accent-green);
+  margin: 0 auto 48px;
+  border-radius: 2px;
+}
+
+/* ── Shared Button ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.btn-green {
+  background: var(--accent-green);
+  color: var(--white);
+}
+
+.btn-green:hover {
+  background: #166424;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(27,131,43,0.3);
+}
+
+.btn-blue {
+  background: var(--primary-blue);
+  color: var(--white);
+}
+
+.btn-blue:hover {
+  background: #1a2e60;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(15,30,70,0.3);
+}
+
+/* New Button Style: Outline Blue for Secondary/Navigation actions */
+.btn-outline-blue {
+  background: transparent;
+  color: var(--primary-blue);
+  border: 2px solid var(--primary-blue);
+}
+
+.btn-outline-blue:hover {
+  background: var(--primary-blue);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(15,30,70,0.15);
+}
+
+/* ── Shared Navbar ── */
+.navbar {
+  background: var(--white);
+  border-bottom: 1px solid rgba(15,30,70,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar .nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo .logo-mark {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--primary-blue);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.nav-logo .logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nav-logo .logo-text span:first-child {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.nav-logo .logo-text span:last-child {
+  font-size: 0.65rem;
+  color: var(--text-light);
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-green);
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-blue);
+  color: var(--white) !important;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  transition: var(--transition);
+}
+
+.nav-cta:hover {
+  background: var(--accent-green) !important;
+  color: var(--white) !important;
+}
+
+/* ── Shared Footer ── */
+.footer {
+  background: var(--primary-blue);
+  color: var(--white);
+  text-align: center;
+  padding: 28px 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* ── Fade-in Animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .section-title { font-size: 1.5rem; }
+  :root { --section-padding: 56px 0; }
+}
+/* ══════════════════════════════
+   GLOBAL MOBILE RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .section-title {
+    font-size: 1.3rem;
+  }
+  .section-underline {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.1rem;
+  }
+}

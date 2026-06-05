@@ -1,0 +1,430 @@
+/* ============================
+   VR Enterprises - About Us Page
+   ============================ */
+
+/* ── Page Hero Banner ── */
+.page-banner {
+  background: var(--primary-blue);
+  color: var(--white);
+  padding: 56px 0 44px;
+  text-align: center;
+}
+
+.page-banner h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.page-banner p {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.breadcrumb {
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.breadcrumb a { color: rgba(255,255,255,0.75); }
+.breadcrumb span { color: var(--accent-green); }
+
+/* ── About Us Main Section ── */
+.about-section {
+  padding: var(--section-padding);
+  background: var(--white);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-text .section-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-green);
+  margin-bottom: 12px;
+}
+
+.about-text h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  font-size: 0.97rem;
+  color: var(--text-light);
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+
+/* Checklist */
+.checklist {
+  margin: 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.check-icon {
+  width: 22px;
+  height: 22px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.check-icon svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: white;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* About Image */
+.about-image-wrap {
+  position: relative;
+}
+
+.about-image-wrap img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Benefits Section ── */
+.benefits-section {
+  padding: var(--section-padding);
+  background: var(--bg-cream);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.benefit-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 28px 16px 22px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: default;
+}
+
+.benefit-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.benefit-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(15,30,70,0.06);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  transition: var(--transition);
+}
+
+.benefit-card:hover .benefit-icon {
+  background: var(--primary-blue);
+}
+
+.benefit-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: var(--primary-blue);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: var(--transition);
+}
+
+.benefit-card:hover .benefit-icon svg {
+  stroke: var(--white);
+}
+
+.benefit-card h4 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  line-height: 1.3;
+}
+
+/* ── Same Window Better Protection ── */
+.protection-section {
+  padding: var(--section-padding);
+  background: var(--white);
+}
+
+.protection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Before / After comparison */
+.comparison-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.comparison-card {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.comparison-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.comparison-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: var(--white);
+}
+
+.label-before { background: #c0392b; }
+.label-after  { background: var(--accent-green); }
+
+.comparison-caption {
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  background: var(--bg-cream);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Protection feature list */
+.protection-features h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  line-height: 1.3;
+  margin-bottom: 28px;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  padding: 14px 18px;
+  background: var(--bg-cream);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent-green);
+  transition: var(--transition);
+}
+
+.feature-item:hover {
+  background: rgba(27,131,43,0.08);
+  transform: translateX(4px);
+}
+
+.feature-item svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--accent-green);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ── Scroll reveal utility ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 992px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-image-wrap { order: -1; }
+  .about-image-wrap img { height: 340px; }
+
+  .benefits-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .protection-grid { grid-template-columns: 1fr; }
+  .comparison-wrap { max-width: 480px; margin: 0 auto; }
+}
+
+@media (max-width: 600px) {
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .page-banner h1 { font-size: 1.8rem; }
+}
+/* ══════════════════════════════
+   IMAGE FITTING FIXES
+══════════════════════════════ */
+.about-image-wrap img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 14px;
+  display: block;
+}
+
+.comparison-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* ══════════════════════════════
+   MOBILE RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .about-image-wrap {
+    order: -1;
+  }
+  .about-image-wrap img {
+    height: 360px;
+  }
+  .benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .protection-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .comparison-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-banner {
+    padding: 40px 0 32px;
+  }
+  .page-banner h1 {
+    font-size: 1.8rem;
+  }
+  .about-section,
+  .benefits-section,
+  .protection-section {
+    padding: 48px 0;
+  }
+  .about-image-wrap img {
+    height: 280px;
+  }
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .benefit-card {
+    padding: 20px 12px 16px;
+  }
+  .comparison-card img {
+    height: 180px;
+  }
+  .protection-features h3 {
+    font-size: 1.2rem;
+  }
+  .feature-item {
+    font-size: 0.88rem;
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-grid,
+  .protection-grid {
+    grid-template-columns: 1fr;
+  }
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .comparison-wrap {
+    grid-template-columns: 1fr 1fr;
+    max-width: 100%;
+  }
+  .comparison-card img {
+    height: 150px;
+  }
+  .about-image-wrap img {
+    height: 240px;
+    border-radius: 10px;
+  }
+  .btn.btn-green {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,363 @@
+/* ==========================================================================
+   1. CORE VARIABLES, THEME DESIGN TOKENS & RESET SETTINGS
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+:root {
+  --primary-blue: #0a2540;
+  --dark-navy: #061527;
+  --accent-green: #39b54a;
+  --text-white: #ffffff;
+  --text-gray: #cccccc;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #334155;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   2. SITE PORTFOLIO WRAPPER & NAVIGATION DECK BUTTON STRUCTURE
+   ========================================================================== */
+.projects-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.back-btn-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background-color: var(--primary-blue);
+  color: var(--text-white);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(6, 21, 39, 0.15);
+}
+
+.back-btn:hover {
+  background-color: var(--accent-green);
+  transform: translateX(-3px);
+  box-shadow: 0 6px 18px rgba(57, 181, 74, 0.3);
+}
+
+.back-btn i {
+  font-size: 13px;
+  transition: var(--transition);
+}
+
+/* ==========================================================================
+   3. HEADER TYPOGRAPHY DESIGNS
+   ========================================================================== */
+.projects-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary-blue);
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+.section-underline {
+  width: 50px;
+  height: 3px;
+  background-color: var(--accent-green);
+  margin: 12px auto 16px;
+  border-radius: 2px;
+}
+
+.projects-subtitle {
+  font-size: 16px;
+  color: #64748b;
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4. FILTER COMPONENTS
+   ========================================================================== */
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 11px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  background-color: #ffffff;
+  color: #475569;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.filter-btn:hover {
+  background-color: #f1f5f9;
+  color: var(--primary-blue);
+  border-color: #cbd5e1;
+}
+
+.filter-btn.active {
+  background-color: var(--accent-green);
+  color: var(--text-white);
+  border-color: var(--accent-green);
+  box-shadow: 0 4px 12px rgba(57, 181, 74, 0.2);
+}
+
+/* ==========================================================================
+   5. FLEXIBLE PROJECT PORTFOLIO MESH GRID SYSTEM
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.project-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+  background-color: var(--primary-blue);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(6, 21, 39, 0.2);
+}
+
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hover Information Overlay */
+.project-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, rgba(6, 21, 39, 0.95) 0%, rgba(6, 21, 39, 0.7) 70%, transparent 100%);
+  padding: 20px 15px 15px;
+  text-align: left;
+  transform: translateY(100%);
+  transition: var(--transition);
+  opacity: 0;
+}
+
+.project-card:hover .project-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.project-info h4 {
+  color: var(--text-white);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.project-info span {
+  color: var(--accent-green);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Video Indicator Elements */
+.project-card.video .play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: var(--transition);
+  z-index: 5;
+}
+
+.project-card.video:hover .play-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--accent-green);
+}
+
+.play-icon::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 16px solid var(--dark-navy);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  margin-left: 4px;
+  transition: border-left-color 0.3s ease;
+}
+
+.project-card.video:hover .play-icon::after {
+  border-left-color: var(--text-white);
+}
+
+.project-card.hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   6. LIGHTBOX OVERLAY GRAPHICS
+   ========================================================================== */
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(6, 21, 39, 0.97);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 80vh;
+  border-radius: 8px;
+  border: 2px solid var(--primary-blue);
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: var(--text-white);
+  font-size: 44px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.lightbox-close:hover {
+  color: var(--accent-green);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================================================================
+   7. RESPONSIVE BREAKPOINT HOOKS
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 30px 15px;
+  }
+  .projects-title {
+    font-size: 26px;
+  }
+  .projects-subtitle {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+  .back-btn-wrapper {
+    margin-bottom: 20px;
+  }
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  /* Permanently show information tags for mobile touch layouts */
+  .project-info {
+    transform: translateY(0);
+    opacity: 1;
+    padding: 12px 10px;
+  }
+  .project-info h4 {
+    font-size: 13px;
+  }
+  .project-info span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .filter-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+  .back-btn {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+  .project-card.video .play-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .play-icon::after {
+    border-left: 12px solid var(--dark-navy);
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    margin-left: 3px;
+  }
+}
